@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:task_10_local_json/controller/user_screen_controller.dart';
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+class UserScreen extends StatelessWidget {
+  const UserScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +44,8 @@ class HomeScreen extends StatelessWidget {
             onRefresh: () async {
               controller.fetchUsers();
             },
-            child: ListView.builder(
+            child: ListView.separated(
+              separatorBuilder: (context, index) => const Divider(),
               itemCount: controller.users.length,
               itemBuilder: (context, index) {
                 final user = controller.users[index];
@@ -61,59 +62,3 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
-
-// Consumer<UsersViewModel>(
-//         builder: (context, userViewModel, child) {
-//           if (userViewModel.isLoading) {
-//             return const Center(child: CircularProgressIndicator());
-//           } else if (userViewModel.hasError) {
-//             return Center(
-//               child: Column(
-//                 mainAxisAlignment: MainAxisAlignment.center,
-//                 children: [
-//                   Text('Error! Try Again.', textAlign: TextAlign.center),
-//                   ElevatedButton(
-//                     onPressed: () => userViewModel.fetchData(),
-//                     child: const Text('Retry'),
-//                   ),
-//                 ],
-//               ),
-//             );
-//           } else if (userViewModel.data.isEmpty) {
-//             return Center(
-//               child: Column(
-//                 mainAxisAlignment: MainAxisAlignment.center,
-//                 children: [
-//                   const Text('No data available.'),
-//                   ElevatedButton(
-//                     onPressed: () => userViewModel.fetchData(),
-//                     child: const Text('Fetch Data'),
-//                   ),
-//                 ],
-//               ),
-//             );
-//           } else {
-//             return RefreshIndicator(
-//               onRefresh: () async {
-//                 userViewModel.fetchData();
-//               },
-//               child: ListView.builder(
-//                 itemCount: userViewModel.isSearching
-//                     ? userViewModel.filterData.length
-//                     : userViewModel.data.length,
-//                 itemBuilder: (context, index) {
-//                   final user = userViewModel.isSearching
-//                       ? userViewModel.filterData[index]
-//                       : userViewModel.data[index];
-//                   return ListTile(
-//                     key: ValueKey(user.id),
-//                     title: Text(user.name),
-//                     subtitle: Text(user.email),
-//                     trailing: Text(user.phone),
-//                   );
-//                 },
-//               ),
-//             );
-//           }
-//         },
-//       )
