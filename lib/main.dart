@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:task_10_local_json/view/user_screen.dart';
+import 'package:get/get_navigation/src/root/get_material_app.dart';
+import 'package:task_10_local_json/route/app_route.dart';
 
 void main() {
   runApp(MyApp());
@@ -10,10 +11,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Local Json',
-      home: UserScreen(),
+      initialRoute: AppRoute.initialRoute,
+      getPages: AppRoute.routes,
     );
   }
 }

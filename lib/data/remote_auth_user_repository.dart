@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:task_10_local_json/domain/auth_user.dart';
 import 'package:task_10_local_json/service/api_exception.dart';
 import 'package:task_10_local_json/service/api_service.dart';
@@ -25,7 +27,7 @@ class RemoteAuthUserRepository {
     final response = await _apiService.post(
       loginEndpoint,
       authority: authority,
-      body: {'username': email, 'password': password},
+      body: json.encode({'username': email, 'password': password}),
       headers: {'Content-Type': 'application/json'},
     );
 

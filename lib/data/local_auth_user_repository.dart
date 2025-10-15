@@ -28,4 +28,8 @@ class LocalAuthUserRepository {
     }
     return null;
   }
+
+  Future<void> clearUserSession() async {
+    await _prefs.remove(_storageKey);
+  }
 }

@@ -84,7 +84,7 @@ class ApiService {
   Future<http.Response> post(
     String endpoint, {
     String authority = _defaultAuthority,
-    Map<String, dynamic>? body,
+    dynamic body,
     Map<String, String>? headers,
   }) async {
     final normalisedEndpoint = endpoint.startsWith('/')
